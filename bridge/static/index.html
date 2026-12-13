@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="panel-key" content="{{NONCE}}">
+  <title>Переводник · Перевод и чат</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
+    <symbol id="langs" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3M5 8c1 3 3 5.5 6 7.5M12 5c-.7 5-4 9-9 12M12 21l5-12 5 12m-8-4h6"/></symbol>
+    <symbol id="bubble" viewBox="0 0 24 24"><path d="M21 11.6a9 9 0 0 1-13.2 8L3 21l1.5-4.6A9 9 0 1 1 21 11.6Z"/><path d="M8.2 12h.2m3.5 0h.2m3.5 0h.2"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="clip" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 12h6m-6 4h4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/><path d="M3 7h2m6 0h10m0 10h-2m-6 0H3"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M3 12 21 3l-5 18-4-7-9-2Zm9 2 9-11"/></symbol>
+    <symbol id="clear" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1 15h10l1-15M10 10v7m4-7v7M9 6V3h6v3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 5v6h-6m6 0a8 8 0 1 0-1.6 6"/></symbol>
+    <symbol id="pc" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2.5"/><path d="M12 17v4m-5 0h10"/></symbol>
+    <symbol id="tg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#219ed9" stroke="none"/><path d="M6.5 15.6 24 8.8q1.5-.5 1.1 1.8l-2.6 13q-.3 1.3-1.7.5l-6.1-4.5q-.9-.65.15-1.6l6.3-5.8q.6-.7-.35-.25l-8.6 5.4q-.6.5-1.9.15L6.6 16.4q-.8-.3-.1-.8Z" fill="#fff" stroke="none"/></symbol>
+  </defs>
+</svg>
+<header><div class="wrap top">
+  <div class="brand"><img src="/mark.svg" width="39" height="39" alt="">Переводник</div>
+  <div class="row"><span class="local"><svg><use href="#pc"/></svg>Локальная панель</span>
+  <button id="help-open" class="subtle"><svg><use href="#book"/></svg>Как начать</button></div>
+</div></header>
+<main class="wrap">
+  <section class="work" aria-label="Рабочее место">
+    <div class="tools">
+      <div class="tabs">
+        <button id="translate-tab" aria-pressed="true"><svg><use href="#langs"/></svg>Перевод</button>
+        <button id="chat-tab" aria-pressed="false"><svg><use href="#bubble"/></svg>Чат с ИИ</button>
+      </div>
+      <button id="clear-chat" class="quiet" aria-label="Очистить чат" hidden><svg><use href="#clear"/></svg>Очистить</button>
+    </div>
+    <div id="translate-pane" class="card">
+      <div class="language-row">
+        <div class="row" id="pair">
+          <span id="russian">Русский</span>
+          <button id="reverse" class="icon" title="Поменять направление" aria-label="Поменять направление"><svg><use id="direction-icon" href="#swap"/></svg></button>
+          <div class="language-picker"><span id="foreign">Английский</span><svg><use href="#down"/></svg><select id="lang" aria-label="Иностранный язык"></select></div>
+        </div>
+        <label class="switch" title="С русского на выбранный язык, с остальных на русский"><input type="checkbox" id="auto" checked><span></span>Авто</label>
+      </div>
+      <div class="editor">
+        <textarea id="source" placeholder="Введите текст для перевода…" aria-label="Исходный текст" maxlength="6000" dir="auto"></textarea>
+        <button id="clear-source" class="icon" aria-label="Очистить текст" hidden><svg><use href="#cross"/></svg></button>
+        <div class="edit-actions">
+          <button id="paste" class="quiet" aria-label="Вставить"><svg><use href="#clip"/></svg>Вставить</button>
+          <span id="counter">0 / 6 000</span>
+          <button id="translate" class="primary">Перевести <svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="result">
+        <div class="row spread"><strong>Перевод</strong><button id="copy-result" class="quiet" disabled><svg><use href="#copy"/></svg>Скопировать</button></div>
+        <div id="output" aria-live="polite" dir="auto" class="placeholder">Здесь появится перевод</div>
+      </div>
+    </div>
+    <div class="card" id="chat-pane" hidden>
+      <div id="messages" role="log" aria-label="История чата"></div>
+      <div class="composer"><textarea id="question" maxlength="6000" placeholder="Напишите сообщение…" aria-label="Сообщение для ИИ" rows="2" dir="auto"></textarea>
+      <button id="ask" class="primary" aria-label="Отправить"><svg><use href="#send"/></svg></button></div>
+    </div>
+    <div id="work-error" role="alert" hidden></div>
+    <div class="tip"><span id="mode-tip"></span><span class="hotkey"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span></div>
+  </section>
+  <aside>
+    <h1>Подключения</h1>
+    <section class="card model-box">
+      <svg class="art" viewBox="0 0 160 147" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="top" x1="0" x2="1" y1=".1" y2=".9"><stop stop-color="#93d8ff"/><stop offset="1" stop-color="#4265ef"/></linearGradient>
+          <linearGradient id="front"><stop stop-color="#718cfa"/><stop offset="1" stop-color="#233ee2"/></linearGradient>
+          <linearGradient id="side" y2="1"><stop stop-color="#3d5df8"/><stop offset="1" stop-color="#2625bf"/></linearGradient>
+          <g id="layer"><path fill="url(#front)" d="M19 54v10q0 3 5 6l46 24q6 3 12 0l44-24q5-3 5-6V54Z"/>
+          <path fill="url(#side)" d="M76 71v24q3 0 6-1l44-24q5-3 5-6V54Z"/>
+          <path fill="url(#top)" stroke="#fff" stroke-width=".8" d="M24 49 69 26q6-3 12 0l45 23q11 6 0 12L82 84q-6 3-12 0L24 61q-11-6 0-12Z"/></g>
+        </defs>
+        <use href="#layer" y="39" opacity=".3"/><use href="#layer" y="20" opacity=".65"/><use href="#layer"/>
+        <path d="M75 39c0 11 8 15 24 16-16 1-24 5-24 16-1-11-9-15-25-16 16-1 24-5 25-16Z" fill="#fff"/>
+        <path d="M123 5q0 15 15 15-15 0-15 15 0-15-15-15 15 0 15-15M30 14q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9" fill="#7892fa"/>
+        <circle cx="145" cy="88" r="3.1" fill="#8599ff"/>
+      </svg>
+      <h2 id="model-title">Модель ИИ</h2><p id="model-desc">Выберите LM Studio, Ollama или OpenAI для перевода и чата.</p>
+      <button id="model-open" class="light">Выбрать модель<svg><use href="#arrow"/></svg></button>
+    </section>
+    <section class="card tg-box">
+      <div class="row spread"><h2><svg><use href="#tg"/></svg>Telegram</h2><span class="badge" id="tg-badge">Выключен</span></div>
+      <p id="tg-desc">Подключите бота, чтобы переводить сообщения и общаться с ИИ в Telegram.</p>
+      <button id="tg-open" class="outline">Настроить бота <svg><use href="#right"/></svg></button>
+    </section>
+    <button class="card" id="prefs-open"><svg><use href="#tune"/></svg>Язык и память<svg><use href="#right"/></svg></button>
+  </aside>
+</main>
+<dialog id="dialog" aria-labelledby="modal-title">
+  <div class="modal-top"><h2 id="modal-title"></h2><button id="close" class="icon" aria-label="Закрыть"><svg><use href="#cross"/></svg></button></div>
+  <div class="modal-content">
+    <section id="model-form" hidden>
+      <div class="tabs" id="providers">
+        <button data-provider="lmstudio">LM Studio</button><button data-provider="ollama">Ollama</button><button data-provider="openai">OpenAI</button>
+      </div>
+      <p class="hint" id="model-guide"></p>
+      <label id="base-field">Адрес сервера<input id="base" type="url" autocomplete="off"></label>
+      <div id="key-field"><label><span id="key-title">Ключ API</span><input id="key" type="password" autocomplete="new-password" maxlength="2048"></label>
+        <label class="check" id="delete-key"><input type="checkbox" id="drop-key">Удалить сохранённый ключ</label>
+      </div>
+      <div class="row spread"><strong>Модель</strong><button class="quiet" id="find-models"><svg><use href="#refresh"/></svg>Получить список</button></div>
+      <input id="model-id" maxlength="256" placeholder="Идентификатор модели" aria-label="Идентификатор модели" autocomplete="off">
+      <select id="detected" hidden aria-label="Доступные модели"></select>
+      <p class="hint" id="model-note">Укажите имя вручную или запросите список у сервера.</p>
+      <div class="actions"><button class="primary" id="model-save">Сохранить</button></div>
+    </section>
+    <section id="telegram-form" hidden>
+      <p id="bot-note" class="hint"></p>
+      <div id="bot-fields">
+        <label>Токен от @BotFather<input id="token" type="password" maxlength="2048" placeholder="Токен отдельного бота" autocomplete="new-password"></label>
+        <label class="check" id="delete-token"><input type="checkbox" id="drop-token">Удалить сохранённый токен</label>
+        <label>Кому разрешён доступ<input id="ids" placeholder="Telegram ID через запятую" maxlength="2000" autocomplete="off"></label>
+        <p class="hint">Не знаете свой ID? Запустите бота с пустым списком, отправьте ему /id, остановите бота и добавьте полученный номер. Без ID доступна только справка о своём номере.</p>
+        <label class="check"><input id="autostart" type="checkbox">Запускать бота вместе с панелью</label>
+        <small>Токен хранится без шифрования в папке data на этом ПК. Не передавайте её другим людям.</small>
+      </div>
+      <div id="active-info" hidden></div>
+      <div class="actions"><button class="outline" id="bot-save">Сохранить</button><button class="primary" id="bot-start">Запустить</button><button id="bot-stop" class="outline danger" hidden>Остановить бота</button></div>
+    </section>
+    <section id="prefs-form" hidden>
+      <p class="hint">Режим и язык Telegram по умолчанию. Личные настройки через команды бота имеют приоритет.</p>
+      <label>Режим Telegram<select id="default-mode"><option value="auto">Автоперевод</option><option value="chat">Чат с ИИ</option></select></label>
+      <label>Язык в паре с русским<select id="default-lang"></select></label>
+      <label>Память чата, пар сообщений<input id="memory" type="number" min="0" max="20" step="1" required></label>
+      <p class="hint">От 0 до 20 пар на пользователя и модель. При уменьшении старые записи удалятся для всех. При нуле история не сохраняется. Переводы в историю не входят.</p>
+      <label>Инструкция для чата с ИИ<textarea id="instruction" rows="3" maxlength="2000" placeholder="Например, отвечай кратко и на русском языке."></textarea></label>
+      <div class="actions"><button id="prefs-save" class="primary">Сохранить</button></div>
+    </section>
+    <section id="help-form" hidden>
+      <h3>1. Подключите модель</h3>
+      <p>В LM Studio загрузите текстовую модель и запустите Local Server. Либо запустите Ollama с установленной моделью. В панели нажмите «Выбрать модель» → «Получить список», выберите модель и сохраните.</p>
+      <p>Для OpenAI потребуется отдельный API-ключ. Запросы передаются в облако и могут стоить денег. Автоматического перехода в облако нет.</p>
+      <h3>2. Проверьте перевод</h3>
+      <p>Введите «Hello» и нажмите «Перевести». В режиме «Авто» модель переводит русский на выбранный язык, а остальные языки на русский. Стрелка задаёт одно направление вручную.</p>
+      <h3>3. Задайте вопрос</h3>
+      <p>Откройте «Чат с ИИ» или отправьте боту /chat отдельным сообщением. Например, спросите «Как вежливо перенести встречу на пятницу?». Если включена память, можно уточнить «Сделай короче». Бот работает с текстом, без поиска в интернете и управления ПК.</p>
+      <h3>4. Добавьте Telegram по желанию</h3>
+      <p>Создайте отдельного бота через /newbot у @BotFather. Введите токен только в локальной панели и запустите бота. Узнайте свой ID командой /id. Остановите бота, добавьте свой номер в список и снова запустите.</p>
+      <p>Сообщения проходят через Telegram. Для локальной обработки используйте модель, загруженную на ваш ПК. Держите приложение и сервер модели включёнными.</p>
+      <h3>Команды в Telegram</h3>
+      <p><b>/lang en</b> — включить автоперевод с английским<br><b>/lang</b> — все языки<br><b>/tr ru Hello</b> — разовый перевод<br><b>/chat</b> — диалог с ИИ<br><b>/reset</b> — очистить память своего чата<br><b>/auto</b> — вернуться к переводу<br><b>/help</b> — справка</p>
+    </section>
+    <div role="alert" id="modal-error" hidden></div>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
