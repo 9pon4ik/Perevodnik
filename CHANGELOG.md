@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3
+
+- Package the Windows x64 app with a dedicated CPython runtime for PCs without a Python installation.
+- Forward startup options from the Windows launcher and verify the extracted app before distribution.
+- Add a five-minute translation and chat walkthrough alongside a bilingual issue template.
+
 ## 0.1.2
 
 - Rename the app to Hiko in the web panel, Telegram help, startup messages and guides. Existing settings and chat history use the same local data folder.

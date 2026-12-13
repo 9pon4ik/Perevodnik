@@ -1,16 +1,26 @@
-## What did you try?
+<!--
+Отзыв будет публичным. Используйте вымышленные примеры. Не прикладывайте переписку, личные данные, ID, токены, ключи или папку data.
+This report will be public. Use fictional examples. Omit private conversations, personal data, IDs, tokens, keys and the data folder.
+-->
 
-Describe the smallest set of steps that shows the issue. For a feature request, describe the task you want to make easier.
+## Что вы хотели сделать? / What were you trying to do?
 
-## What did you expect?
+<!-- Выберите одну задачу. Можно описать и удачный опыт. / Pick one task. Successful experiences are welcome too. -->
 
-## What happened instead?
+## Что вы сделали? / What did you try?
 
-## Environment
+<!-- Укажите шаги или номер проверки из docs/TESTING.md. / List the steps or name the check in docs/TESTING.md. -->
 
-- OS and Python version
-- Panel or Telegram
-- Provider and model name, if relevant
-- Translation mode or chat mode
+## Чего ожидали? / What did you expect?
 
-Please use fictional messages and remove personal data, IDs, tokens and API keys. Do not upload your database or data directory.
+## Что получилось? / What happened?
+
+<!-- Что помогло, что помешало и повторяется ли проблема? / What helped, what got in the way, and does it happen again? -->
+
+## Условия проверки / Test setup
+
+- Версия Hiko и система / Hiko version and OS
+- Переносной архив или исходный код / Portable ZIP or source
+- Панель или Telegram / Panel or Telegram
+- Перевод или чат / Translation or chat
+- Сервис и модель, если уместно / Provider and model, if relevant

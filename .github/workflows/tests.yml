@@ -24,3 +24,53 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -X utf8 -m unittest discover -v
       - run: node --check bridge/static/app.js
+
+  package:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release Hiko 0.1.3'
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - name: Build and verify both ZIPs
+        run: python -X utf8 tools/package.py --windows
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hiko-0.1.3
+          path: |
+            dist/Hiko-0.1.3-Windows-x64.zip
+            dist/Hiko-0.1.3-Python.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [unittest, package]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release Hiko 0.1.3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: docs
+      - uses: actions/download-artifact@v8
+        with:
+          name: hiko-0.1.3
+          path: dist
+      - name: Verify the release files
+        working-directory: dist
+        run: sha256sum --strict -c SHA256SUMS.txt
+      - name: Publish the tested commit and its archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.3 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Hiko 0.1.3" --notes-file docs/RELEASE.md \
+            dist/Hiko-0.1.3-Windows-x64.zip dist/Hiko-0.1.3-Python.zip dist/SHA256SUMS.txt

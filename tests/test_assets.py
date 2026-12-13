@@ -58,10 +58,15 @@ class AssetTests(unittest.TestCase):
 
     def test_documentation_links(self):
         root = Path(__file__).parent.parent
-        for doc in ("README.md", "README.en.md", "CONTRIBUTING.md"):
+        for doc in ("README.md", "README.en.md", "CONTRIBUTING.md", "docs/TESTING.md"):
             for target in re.findall(r"\]\(([^)]+)\)", (root / doc).read_text(encoding="utf-8")):
                 if "://" not in target:
-                    self.assertTrue((root / target).is_file(), target)
+                    path, _, section = target.partition("#")
+                    destination = (root / doc).parent / path if path else root / doc
+                    self.assertTrue(destination.is_file(), target)
+                    if section:
+                        headings = re.findall(r"^#+ (.+)$", destination.read_text(encoding="utf-8"), re.M)
+                        self.assertIn(section, [h.lower().replace(" ", "-") for h in headings])
 
 
 if __name__ == "__main__":

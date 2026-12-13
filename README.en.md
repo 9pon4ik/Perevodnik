@@ -1,8 +1,10 @@
 # Hiko
 
-[Русский](README.md) · English · Version 0.1.2 · [MIT](LICENSE)
+[Русский](README.md) · English · Version 0.1.3 · [MIT](LICENSE)
 
 Translate text between Russian and 16 other languages, or chat with an AI that remembers recent exchanges. Start with the **Russian-language panel** on your computer. An optional Telegram bot uses the same model.
+
+[Download for Windows x64](https://github.com/9pon4ik/Perevodnik/releases/download/v0.1.3/Hiko-0.1.3-Windows-x64.zip) · [All builds](https://github.com/9pon4ik/Perevodnik/releases) · [Five-minute test](docs/TESTING.md#english) · [Leave feedback](https://github.com/9pon4ik/Perevodnik/issues/new)
 
 ## Ask a question or translate it
 
@@ -12,7 +14,7 @@ In chat you can ask for explanations, code examples and drafts. Answers depend o
 
 ## Start the panel
 
-You need Python 3.10 or later, a browser and access to a text model. The app uses the Python standard library. There are no packages to install with pip. Models are supplied separately.
+The Windows x64 package includes a private Python runtime. If you choose the Python ZIP or download the source, install Python 3.10 or later. No pip dependencies are required. Both builds need a browser and access to a text model. Telegram is optional.
 
 1. Extract the whole archive into a writable folder.
 2. On **Windows**, double-click `START.bat`. On **macOS or Linux**, open a terminal in the project folder and run `python3 run.py`.
@@ -71,6 +73,10 @@ The bot accepts text in private chats. With an empty access list or an unlisted 
 - **Telegram conflict** — Run one copy per bot and use a bot without a webhook. Hiko checks for an existing webhook and leaves it in place.
 - **Delayed or missing reply** — The bot handles one message at a time. It saves its position in the Telegram queue before calling the model to avoid duplicate requests on restart. If you interrupt a request, resend it after restarting.
 
+## Updating
+
+Extract the new version into a separate folder. Stop the old instance with Ctrl+C. To keep your settings and conversations, copy the old `data` folder into the new Hiko folder before launching. Keep the original until you have checked the update.
+
 ## Development
 
-Run `python -m unittest discover` from the project folder. Use `python3` if required on your system. See [Contributing](CONTRIBUTING.md) for the code layout and testing workflow.
+Download the [source code](https://github.com/9pon4ik/Perevodnik) and run `python -m unittest discover` from the project folder. Use `python3` if required on your system. See [Contributing](CONTRIBUTING.md) for the code layout and testing workflow.

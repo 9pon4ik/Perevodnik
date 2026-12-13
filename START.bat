@@ -13,6 +13,11 @@ set "PYLAUNCHER_ALLOW_INSTALL="
 set "PYLAUNCHER_ALWAYS_INSTALL="
 set "PYLAUNCHER_DRYRUN="
 set "ready="
+set "args="
+if exist "%~dp0runtime\python.exe" (
+    set "runner=%~dp0runtime\python.exe"
+    goto run
+)
 set "args=-3"
 for %%P in (py.exe) do set "runner=%%~$PATH:P"
 if defined runner call :probe
@@ -44,7 +49,7 @@ exit /b
 
 :run
 echo Starting Hiko. Keep this window open while the bot is running.
-"%runner%" %args% -E -s -X utf8 run.py
+"%runner%" %args% -E -s -X utf8 run.py %*
 set "result=%errorlevel%"
 popd
 if not "%result%"=="0" pause
