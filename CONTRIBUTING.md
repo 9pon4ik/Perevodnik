@@ -1,4 +1,4 @@
-# Contributing to Perevodnik
+# Contributing to Hiko
 
 A useful bug report includes the operating system, Python version, selected provider, steps to reproduce, expected result and actual result. Use fictional messages and redact IDs, tokens, API keys and private data from screenshots. Keep your database and local data folder out of submissions.
 

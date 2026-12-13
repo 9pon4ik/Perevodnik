@@ -14,7 +14,7 @@ LANGUAGES = {
 }
 MAX_INPUT = 6000
 LANG_LIST = "\n".join(f"{key} — {name[0]}" for key, name in LANGUAGES.items())
-HELP = """Переводник · команды
+HELP = """Hiko · команды
 
 /auto en — русский → английский, другие языки → русский
 /lang — список языков

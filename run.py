@@ -10,7 +10,7 @@ from bridge.storage import Store
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Perevodnik — local AI and Telegram")
+    parser = argparse.ArgumentParser(description="Hiko — local AI and Telegram")
     parser.add_argument("--no-browser", action="store_true", help="do not open the panel automatically")
     parser.add_argument("--port", type=int, default=8765, help="local browser port (default 8765)")
     parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parent / "data")
@@ -25,7 +25,7 @@ def main():
         store.close()
         parser.exit(1, f"Port {args.port} unavailable. Check for another instance or try --port 8766.\n")
     with server:
-        print(f"Perevodnik  |  {server.origin}/  |  Ctrl+C to stop", flush=True)
+        print(f"Hiko  |  {server.origin}/  |  Ctrl+C to stop", flush=True)
         threading.Thread(target=app.autostart, daemon=True).start()
         if not args.no_browser:
             threading.Timer(0.45, webbrowser.open, args=(server.origin + "/",)).start()

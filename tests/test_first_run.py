@@ -11,10 +11,19 @@ import unittest
 from unittest.mock import patch
 
 from bridge.app import Application
+from bridge.server import LocalServer
 from bridge.storage import Store
 
 
 class FirstRunTests(unittest.TestCase):
+    def test_local_server_starts_without_reverse_dns(self):
+        with patch("socket.getfqdn", side_effect=AssertionError("Unexpected DNS lookup")):
+            with LocalServer(0, None) as server:
+                self.assertEqual(server.server_name, "127.0.0.1")
+                self.assertGreater(server.server_port, 0)
+                self.assertEqual(server.server_port, server.socket.getsockname()[1])
+                self.assertEqual(server.origin, f"http://127.0.0.1:{server.server_port}")
+
     def test_launch_and_read_initial_settings(self):
         root = Path(__file__).parent.parent
         with tempfile.TemporaryDirectory(prefix="Panel test ") as tmp:
@@ -28,7 +37,12 @@ class FirstRunTests(unittest.TestCase):
                 watchdog.start()
                 try:
                     line = process.stdout.readline()
-                    port = int(re.search(r"127[.]0[.]0[.]1:(\d+)", line)[1])
+                    ready = re.search(r"127[.]0[.]0[.]1:(\d+)", line)
+                    self.assertIsNotNone(
+                        ready, f"Panel did not report its URL within 15s. "
+                        f"First output line {line!r}, exit code {process.poll()!r}."
+                    )
+                    port = int(ready[1])
                     client = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
                     try:
                         client.request("GET", "/")

@@ -1,6 +1,6 @@
-# Perevodnik
+# Hiko
 
-[Русский](README.md) · English · Version 0.1.1 · [MIT](LICENSE)
+[Русский](README.md) · English · Version 0.1.2 · [MIT](LICENSE)
 
 Translate text between Russian and 16 other languages, or chat with an AI that remembers recent exchanges. Start with the **Russian-language panel** on your computer. An optional Telegram bot uses the same model.
 
@@ -42,7 +42,7 @@ In **Перевод** (Translation), enter `Hello` and click **Перевест�
 4. In the panel, click **Управление ботом** (Manage bot), then **Остановить бота** (Stop bot). Put your ID in **Кому разрешён доступ** (Allowed users) and start the bot again. Separate additional IDs with commas.
 5. Send `/status`, then try `/tr en Доброе утро`. Expect a reply like “Good morning.”
 
-**Запускать бота вместе с панелью** starts the bot when you launch Perevodnik. Stopping the bot in the panel disables this setting. The computer and app must stay on. Keep the model server running if using a local model.
+**Запускать бота вместе с панелью** starts the bot when you launch Hiko. Stopping the bot in the panel disables this setting. The computer and app must stay on. Keep the model server running if using a local model.
 
 ### Commands
 
@@ -63,12 +63,12 @@ The bot accepts text in private chats. With an empty access list or an unlisted 
 - Choose **Язык и память** (Language and memory) to set Telegram defaults, the chat instruction and memory size. Save up to 20 question–answer pairs per user, provider and model. The default is six. The panel has its own history. For long chats the app sends only the most recent pairs that fit its context limit.
 - Reducing memory trims older turns **for everyone**. Setting it to zero deletes all local chat history and disables future storage. **Очистить** (Clear) in the browser removes the panel's chat history across models. Translations never enter the app's chat history.
 - **Keep the data directory private.** By default, `data/state.sqlite3` stores settings, saved API keys, bot token, user IDs, preferences and chat history without encryption. Use a trusted computer. The panel listens only on this computer and has no user login.
-- Perevodnik connects to LM Studio and Ollama only on this computer. Choose a model running locally for local inference. There is no automatic cloud fallback. Selecting OpenAI sends input and applicable context to OpenAI with `store` set to `false`. Telegram messages pass through Telegram even with a local model. Clearing local history does not remove copies held by other services.
+- Hiko connects to LM Studio and Ollama only on this computer. Choose a model running locally for local inference. There is no automatic cloud fallback. Selecting OpenAI sends input and applicable context to OpenAI with `store` set to `false`. Telegram messages pass through Telegram even with a local model. Clearing local history does not remove copies held by other services.
 
 ## Limits and troubleshooting
 
 - **No model response** — Check the server port, model ID and credentials. Try a shorter message. The panel accepts up to 6,000 characters per input. Verify important names and numbers in translations.
-- **Telegram conflict** — Run one copy per bot and use a bot without a webhook. Perevodnik checks for an existing webhook and leaves it in place.
+- **Telegram conflict** — Run one copy per bot and use a bot without a webhook. Hiko checks for an existing webhook and leaves it in place.
 - **Delayed or missing reply** — The bot handles one message at a time. It saves its position in the Telegram queue before calling the model to avoid duplicate requests on restart. If you interrupt a request, resend it after restarting.
 
 ## Development

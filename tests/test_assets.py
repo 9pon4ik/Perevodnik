@@ -28,6 +28,18 @@ class AssetTests(unittest.TestCase):
         self.page = Page()
         self.page.feed(self.html)
 
+    def test_app_name_across_interfaces(self):
+        from bridge.engine import HELP
+        from bridge.server import Handler
+
+        self.assertIn("<title>Hiko", self.html)
+        self.assertIn('alt="">Hiko</div>', self.html)
+        self.assertTrue(HELP.startswith("Hiko "))
+        self.assertEqual(Handler.server_version, "Hiko")
+        for file in ("README.md", "README.en.md", "START.bat", "START_RU.txt"):
+            doc = (STATIC.parents[1] / file).read_text(encoding="utf-8-sig")
+            self.assertIn("Hiko", doc, file)
+
     def test_self_contained_assets(self):
         for link in self.page.links:
             if link.startswith("#"):

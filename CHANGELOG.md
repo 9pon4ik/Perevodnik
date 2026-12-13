@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Rename the app to Hiko in the web panel, Telegram help, startup messages and guides. Existing settings and chat history use the same local data folder.
+- Skip hostname lookup when opening the loopback panel to prevent slow startup on macOS.
+
 ## 0.1.1
 
 - Clarify when a question gets translated and when it gets answered. Add example conversations to Telegram help, the panel and both guides.

@@ -3,6 +3,7 @@ import json
 import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from socketserver import TCPServer
 
 from .engine import InputError
 from .providers import ProviderError
@@ -14,6 +15,11 @@ FILES = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css
 
 
 class LocalServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer does a reverse DNS lookup, which can stall even on loopback.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
     def __init__(self, port, app):
         super().__init__(("127.0.0.1", port), Handler)
         self.app = app
@@ -23,7 +29,7 @@ class LocalServer(ThreadingHTTPServer):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "Perevodnik"
+    server_version = "Hiko"
     sys_version = ""
 
     def log_message(self, *args):

@@ -1,4 +1,5 @@
 @echo off
+title Hiko
 setlocal EnableExtensions DisableDelayedExpansion
 pushd "%~dp0" || goto folder_error
 if not exist "run.py" (
@@ -32,7 +33,7 @@ for /d %%D in ("%LOCALAPPDATA%\Programs\Python\Python3*" "%ProgramFiles%\Python3
 )
 if defined ready goto run
 
-echo Perevodnik needs Python 3.10 or later.
+echo Hiko needs Python 3.10 or later.
 echo Install Python from https://www.python.org/downloads/windows/
 echo Enable the Python launcher or add Python to PATH, then reopen START.bat.
 goto failed
@@ -42,7 +43,7 @@ goto failed
 exit /b
 
 :run
-echo Starting Perevodnik. Keep this window open while the bot is running.
+echo Starting Hiko. Keep this window open while the bot is running.
 "%runner%" %args% -E -s -X utf8 run.py
 set "result=%errorlevel%"
 popd
@@ -55,6 +56,6 @@ pause
 exit /b 1
 
 :folder_error
-echo Cannot open the Perevodnik folder. Extract the ZIP to a local folder.
+echo Cannot open the Hiko folder. Extract the ZIP to a local folder.
 pause
 exit /b 1
